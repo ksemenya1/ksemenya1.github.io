@@ -836,28 +836,30 @@ h1 > span:first-child {
   color: var(--muted);
 }
 
-/* FIXED FLOATING ROBOT */
-
+/* FLOATING ROBOT — BOTTOM RIGHT */
 .robot-contact {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 9999;
-  display: inline-flex;
+  position: fixed !important;
+  right: 25px !important;
+  left: auto !important;
+  bottom: 25px !important;
+  top: auto !important;
+  z-index: 99999;
+
+  display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 10px;
-  text-decoration: none;
-  transition: transform .3s ease;
-}
 
-.robot-contact:hover {
-  transform: translateY(-5px);
+  width: fit-content;
+  text-decoration: none;
+
+  animation: robot-hover 3s ease-in-out infinite;
 }
 
 .robot-icon {
   display: inline-block;
-  font-size: 2.4rem;
-  animation: robot-float 3s ease-in-out infinite;
+  font-size: 2.5rem;
+  animation: none;
 }
 
 .robot-message {
@@ -872,16 +874,31 @@ h1 > span:first-child {
   box-shadow: 0 5px 20px rgba(0, 0, 0, .2);
 }
 
-@keyframes robot-float {
+@keyframes robot-hover {
   0%, 100% {
     transform: translateY(0);
   }
-
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-12px);
   }
 }
 
+@media (max-width: 640px) {
+  .robot-contact {
+    right: 14px !important;
+    left: auto !important;
+    bottom: 14px !important;
+  }
+
+  .robot-icon {
+    font-size: 2rem;
+  }
+
+  .robot-message {
+    font-size: .72rem;
+    padding: 8px 11px;
+  }
+}
 /* TABLET RESPONSIVENESS */
 
 @media (max-width: 850px) {

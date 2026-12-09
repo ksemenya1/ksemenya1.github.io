@@ -197,7 +197,7 @@ h1 > span:first-child { color: #fff; }
 .tool-line i { width: 3px; height: 3px; background: var(--accent); border-radius: 50%; }
 
 .hero-photo-wrap {
-  justify-self: center;
+  justify-self: top;
   position: relative;
   width: min(100%, 340px);
   aspect-ratio: 1;
